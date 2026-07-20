@@ -1,16 +1,79 @@
-# React + Vite
+# Qaida AI
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Qaida AI is a web-based, kid-friendly Arabic letter learning app built with **React + Vite + Tailwind CSS + Firebase**. It teaches all 28 Arabic letters, compares confusing shapes like **ج / ح / خ**, tracks weak letters per child, and adapts quizzes using a lightweight local AI engine.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Parent login/register with Firebase auth support and local fallback for development
+- Multi-child profiles with separate progress, streaks, stars, XP, and badges
+- Full 28-letter dataset with English names, Urdu names, audio paths, dot metadata, and positional forms
+- Adaptive quiz engine with spaced repetition and weak-letter targeting
+- Learn view with large Arabic cards, audio playback, shape comparison, and kid-friendly mascot tips
+- Progress map with badges and parent dashboard with mastery breakdowns
+- Tablet-first responsive interface with touch-friendly controls
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19 + Vite
+- Tailwind CSS
+- Firebase Auth + Firestore helpers
+- Framer Motion
+- React Router
+- React Icons
 
-## Expanding the Oxlint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+### 1. Install dependencies
+
+```bash
+npm install
+```
+
+### 2. Configure environment variables
+
+Copy `.env.example` to `.env` and fill in your Firebase keys:
+
+```bash
+cp .env.example .env
+```
+
+### 3. Start the app
+
+```bash
+npm run dev
+```
+
+Open the local Vite URL in your browser.
+
+## Firebase Structure
+
+The app uses this Firestore structure when Firebase is configured:
+
+```text
+users/{parentUid}/children/{childId}/letterProgress/{letterId}
+```
+
+When Firebase env variables are missing, the app automatically falls back to local browser storage so it can still be used for development and demos.
+
+## Scripts
+
+```bash
+npm run dev
+npm run build
+npm run lint
+npm run preview
+```
+
+## Adaptive Review Rules
+
+- Wrong answer → review in 1 minute
+- First correct answer → review in 1 day
+- Second correct answer → review in 3 days
+- Mastery above 80% → review in 7 days
+- Mastery below 30% → identify-only questions
+- Mastery between 30% and 60% → identify + recall questions
+- Mastery above 60% → identify + recall + position + dot-count questions
+
+## Audio
+
+The app expects Arabic letter audio in `/public/audio`. If an audio file fails to play, the UI falls back to the browser's Arabic speech synthesis.
