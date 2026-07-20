@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #1a1a2e;
+  background: #f0fff4;
+  font-family: 'Nunito', system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, rgba(64, 145, 108, 0.15), transparent 35%), #f0fff4;
+  color: #1a1a2e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+@layer utilities {
+  .font-arabic {
+    font-family: 'Amiri', serif;
+  }
+
+  .min-touch {
+    min-height: 60px;
+    min-width: 60px;
+  }
+
+  .shadow-soft {
+    box-shadow: 0 20px 60px rgba(27, 67, 50, 0.08);
+  }
+}
